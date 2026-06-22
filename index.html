@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Sun Millet – Healthy Life Starts Here</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{font-family:'DM Sans',sans-serif;background:#FAFAF7;color:#1C1C1C;line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+button{font-family:'DM Sans',sans-serif;cursor:pointer}
+
+:root{
+  --green:#1F5C35;
+  --green-mid:#2E7D4A;
+  --green-light:#4CAF6E;
+  --gold:#F0A500;
+  --gold-light:#FFD166;
+  --cream:#FDFBF4;
+  --cream-dark:#F0EBD8;
+  --brown:#5C3A1E;
+  --text:#1C1C1C;
+  --muted:#6B6356;
+  --border:#E8E2D4;
+  --white:#FFFFFF;
+  --shadow-sm:0 2px 12px rgba(0,0,0,0.07);
+  --shadow:0 6px 28px rgba(0,0,0,0.10);
+  --shadow-lg:0 16px 56px rgba(0,0,0,0.14);
+  --r:18px;
+  --r-sm:12px;
+}
+
+/* ── PROMO BAR ── */
+.promo-bar{
+  background:linear-gradient(90deg,var(--green),var(--green-mid));
+  color:#fff;text-align:center;
+  padding:9px 16px;font-size:12.5px;font-weight:500;
+}
+.promo-bar span{color:var(--gold-light);font-weight:700}
+
+/* ── NAVBAR ── */
+.navbar{
+  position:sticky;top:0;z-index:100;
+  background:rgba(253,251,244,0.96);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  padding:0 16px;height:62px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.nav-logo{display:flex;align-items:center;gap:8px}
+.nav-logo img{
+  height:46px;width:46px;border-radius:50%;object-fit:cover;
+  box-shadow:0 2px 10px rgba(31,92,53,0.25);
+}
+.nav-logo-text{
+  font-family:'Playfair Display',serif;font-size:18px;
+  color:var(--green);font-weight:700;letter-spacing:-0.3px;
+}
+.nav-logo-text em{color:var(--gold);font-style:normal}
+.nav-right{display:flex;align-items:center;gap:8px}
+.nav-search-wrap{position:relative}
+.nav-search{
+  background:var(--cream-dark);border:1.5px solid transparent;
+  border-radius:24px;padding:8px 14px 8px 36px;
+  font-size:13px;width:130px;outline:none;color:var(--text);
+  transition:all 0.3s;font-family:'DM Sans',sans-serif;
+}
+.nav-search:focus{width:170px;border-color:var(--green-light);background:var(--white)}
+.nav-search-icon{
+  position:absolute;left:12px;top:50%;transform:translateY(-50%);
+  font-size:14px;pointer-events:none;opacity:0.45;
+}
+.cart-pill{
+  background:var(--green);color:#fff;
+  border:none;border-radius:24px;
+  padding:9px 16px;display:flex;align-items:center;gap:6px;
+  font-size:13px;font-weight:600;transition:background 0.2s;
+}
+.cart-pill:hover{background:var(--green-mid)}
+.cart-badge{
+  background:var(--gold);color:var(--brown);
+  border-radius:50%;width:19px;height:19px;
+  font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(145deg,#0D3B20 0%,#1F5C35 50%,#2E7D4A 100%);
+  min-height:520px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:48px 24px 52px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.hero-bg-circle{
+  position:absolute;border-radius:50%;
+  background:rgba(255,255,255,0.035);pointer-events:none;
+}
+.hero-bg-circle:nth-child(1){width:340px;height:340px;top:-90px;right:-90px}
+.hero-bg-circle:nth-child(2){width:220px;height:220px;bottom:-50px;left:-70px}
+.hero-bg-circle:nth-child(3){width:120px;height:120px;top:42%;left:8%}
+
+.hero-logo-ring{
+  width:92px;height:92px;border-radius:50%;overflow:hidden;
+  border:3px solid rgba(240,165,0,0.55);
+  box-shadow:0 0 0 7px rgba(240,165,0,0.12),var(--shadow-lg);
+  margin:0 auto 20px;
+}
+.hero-logo-ring img{width:100%;height:100%;object-fit:cover}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(240,165,0,0.15);
+  border:1px solid rgba(240,165,0,0.4);
+  color:var(--gold-light);border-radius:20px;
+  padding:5px 14px;font-size:12px;font-weight:600;
+  letter-spacing:0.5px;text-transform:uppercase;margin-bottom:18px;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(30px,8vw,52px);font-weight:700;color:#fff;
+  line-height:1.15;margin-bottom:14px;letter-spacing:-0.5px;
+}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero-sub{
+  font-size:15px;color:rgba(255,255,255,0.7);
+  max-width:340px;margin:0 auto 32px;line-height:1.65;
+}
+.hero-btns{
+  display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:40px;
+}
+.btn-gold{
+  background:var(--gold);color:var(--brown);border:none;
+  border-radius:28px;padding:13px 28px;font-size:14px;font-weight:700;
+  box-shadow:0 4px 18px rgba(240,165,0,0.4);
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(240,165,0,0.5)}
+.btn-ghost{
+  background:rgba(255,255,255,0.1);color:#fff;
+  border:1.5px solid rgba(255,255,255,0.35);border-radius:28px;
+  padding:13px 28px;font-size:14px;font-weight:500;transition:background 0.2s;
+}
+.btn-ghost:hover{background:rgba(255,255,255,0.18)}
+
+.hero-stats{
+  display:flex;border-top:1px solid rgba(255,255,255,0.13);
+  padding-top:28px;width:100%;max-width:380px;margin:0 auto;
+}
+.hero-stat{
+  flex:1;text-align:center;padding:0 8px;
+  border-right:1px solid rgba(255,255,255,0.13);
+}
+.hero-stat:last-child{border-right:none}
+.hero-stat-num{
+  font-family:'Playfair Display',serif;
+  font-size:22px;font-weight:700;color:var(--gold);
+}
+.hero-stat-lbl{font-size:11px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.5px}
+
+/* ── TRUST STRIP ── */
+.trust-strip{
+  display:flex;gap:12px;overflow-x:auto;
+  padding:28px 20px 4px;scrollbar-width:none;
+}
+.trust-strip::-webkit-scrollbar{display:none}
+.trust-card{
+  flex-shrink:0;background:var(--white);
+  border:1px solid var(--border);border-radius:var(--r-sm);
+  padding:16px 18px;text-align:center;min-width:128px;
+  box-shadow:var(--shadow-sm);
+}
+.trust-icon{font-size:26px;margin-bottom:8px}
+.trust-title{font-size:12px;font-weight:600;color:var(--green);margin-bottom:3px}
+.trust-desc{font-size:11px;color:var(--muted);line-height:1.4}
+
+/* ── SECTION HEADER ── */
+.sec-hd{
+  padding:28px 20px 14px;
+  display:flex;align-items:flex-end;justify-content:space-between;
+}
+.sec-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700}
+.sec-title small{
+  display:block;font-family:'DM Sans',sans-serif;
+  font-size:11px;color:var(--muted);font-weight:500;
+  text-transform:uppercase;letter-spacing:0.6px;margin-bottom:3px;
+}
+.see-all{font-size:13px;color:var(--green);font-weight:600;cursor:pointer;white-space:nowrap}
+
+/* ── HORIZONTAL SCROLL CARDS ── */
+.h-scroll{
+  display:flex;gap:14px;overflow-x:auto;
+  padding:0 20px 20px;scrollbar-width:none;
+}
+.h-scroll::-webkit-scrollbar{display:none}
+
+/* ── PRODUCT CARD (scroll) ── */
+.p-card{
+  background:var(--white);border-radius:var(--r);
+  overflow:hidden;box-shadow:var(--shadow-sm);
+  border:1px solid var(--border);
+  flex-shrink:0;width:180px;cursor:pointer;
+  transition:transform 0.25s,box-shadow 0.25s;
+}
+.p-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+@media(max-width:380px){.p-card{width:158px}}
+
+.p-img{
+  position:relative;aspect-ratio:1;
+  background:var(--cream-dark);overflow:hidden;
+}
+.p-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s}
+.p-card:hover .p-img img{transform:scale(1.06)}
+.p-badge{
+  position:absolute;top:9px;left:9px;
+  border-radius:8px;padding:3px 9px;
+  font-size:10px;font-weight:700;text-transform:uppercase;
+}
+.badge-new{background:var(--gold);color:var(--brown)}
+.badge-sale{background:#E53935;color:#fff}
+.p-fav{
+  position:absolute;top:9px;right:9px;
+  background:#fff;border:none;border-radius:50%;
+  width:30px;height:30px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;box-shadow:var(--shadow-sm);
+  transition:transform 0.2s;
+}
+.p-fav:hover{transform:scale(1.2)}
+.p-info{padding:12px}
+.p-name{font-size:13px;font-weight:600;line-height:1.3;margin-bottom:2px}
+.p-tamil{font-size:11px;color:var(--muted);margin-bottom:9px}
+.p-footer{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.p-price{font-size:15px;font-weight:700;color:var(--green)}
+.p-old{font-size:11px;color:#aaa;text-decoration:line-through;display:block}
+.add-btn{
+  background:var(--green);color:#fff;border:none;
+  border-radius:20px;padding:6px 12px;font-size:12px;
+  font-weight:600;transition:background 0.2s;white-space:nowrap;
+}
+.add-btn:hover{background:var(--green-mid)}
+
+/* ── FEATURE BANNERS ── */
+.feat-banner{
+  margin:8px 20px;border-radius:var(--r);overflow:hidden;
+  position:relative;min-height:190px;
+  display:flex;align-items:stretch;
+  box-shadow:var(--shadow);cursor:pointer;
+  transition:transform 0.25s;
+}
+.feat-banner:hover{transform:scale(1.01)}
+.feat-banner-img{
+  width:48%;object-fit:cover;flex-shrink:0;
+}
+.feat-banner-body{
+  flex:1;padding:22px 18px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.feat-eyebrow{
+  font-size:10px;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;margin-bottom:7px;
+}
+.feat-title{
+  font-family:'Playfair Display',serif;
+  font-size:18px;line-height:1.2;margin-bottom:8px;
+}
+.feat-desc{font-size:12px;line-height:1.5;margin-bottom:14px;opacity:0.75}
+.btn-gold-sm{
+  align-self:flex-start;
+  background:var(--gold);color:var(--brown);
+  border:none;border-radius:20px;padding:8px 16px;
+  font-size:12px;font-weight:700;transition:transform 0.2s;
+}
+.btn-gold-sm:hover{transform:scale(1.05)}
+
+/* ── CATEGORY PILLS ── */
+.cat-row{
+  display:flex;gap:10px;overflow-x:auto;
+  padding:0 20px 20px;scrollbar-width:none;
+}
+.cat-row::-webkit-scrollbar{display:none}
+.cat-pill{
+  flex-shrink:0;background:var(--white);
+  border:1.5px solid var(--border);border-radius:24px;
+  padding:8px 18px;font-size:13px;font-weight:500;
+  cursor:pointer;transition:all 0.2s;color:var(--muted);white-space:nowrap;
+}
+.cat-pill.active,.cat-pill:hover{
+  background:var(--green);color:#fff;border-color:var(--green);
+}
+
+/* ── PRODUCT GRID ── */
+.p-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:14px;
+  padding:0 20px 28px;
+}
+@media(min-width:580px){.p-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:860px){.p-grid{grid-template-columns:repeat(4,1fr)}}
+
+.g-card{
+  background:var(--white);border-radius:var(--r);
+  overflow:hidden;box-shadow:var(--shadow-sm);
+  border:1px solid var(--border);cursor:pointer;
+  transition:transform 0.25s,box-shadow 0.25s;
+}
+.g-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.g-img{position:relative;aspect-ratio:1;overflow:hidden;background:var(--cream-dark)}
+.g-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s}
+.g-card:hover .g-img img{transform:scale(1.05)}
+.g-info{padding:11px}
+.g-name{font-size:13px;font-weight:600;line-height:1.3;margin-bottom:2px}
+.g-tamil{font-size:11px;color:var(--muted);margin-bottom:8px}
+.g-footer{display:flex;align-items:center;justify-content:space-between;gap:4px}
+
+/* ── TESTIMONIALS ── */
+.testi-scroll{
+  display:flex;gap:14px;overflow-x:auto;
+  padding:0 20px 28px;scrollbar-width:none;
+}
+.testi-scroll::-webkit-scrollbar{display:none}
+.testi-card{
+  flex-shrink:0;width:255px;background:var(--white);
+  border-radius:var(--r);padding:18px;
+  box-shadow:var(--shadow-sm);border:1px solid var(--border);
+}
+.testi-stars{color:var(--gold);font-size:13px;margin-bottom:9px}
+.testi-text{font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:13px}
+.testi-author{display:flex;align-items:center;gap:10px}
+.testi-av{
+  width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:700;color:#fff;flex-shrink:0;
+}
+.testi-name{font-size:13px;font-weight:600}
+.testi-loc{font-size:11px;color:var(--muted)}
+
+/* ── ABOUT ── */
+.about-block{
+  margin:0 20px 32px;
+  background:linear-gradient(135deg,var(--green) 0%,var(--green-mid) 100%);
+  border-radius:var(--r);padding:28px 24px;color:#fff;
+}
+.about-block h2{font-family:'Playfair Display',serif;font-size:22px;margin-bottom:12px}
+.about-block p{font-size:14px;opacity:0.8;line-height:1.7;margin-bottom:10px}
+.about-block p:last-child{margin-bottom:0}
+
+/* ── FOOTER ── */
+footer{background:var(--green);color:#fff;padding:40px 20px 28px}
+.foot-top{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.foot-logo{
+  width:50px;height:50px;border-radius:50%;object-fit:cover;
+  border:2px solid rgba(240,165,0,0.5);
+}
+.foot-brand{font-family:'Playfair Display',serif;font-size:20px;font-weight:700}
+.foot-brand em{color:var(--gold);font-style:normal}
+.foot-tag{font-size:13px;opacity:0.6;margin-bottom:26px}
+.foot-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-bottom:26px;
+}
+@media(min-width:580px){.foot-grid{grid-template-columns:repeat(3,1fr)}}
+.foot-col h4{
+  font-size:11px;font-weight:700;letter-spacing:0.6px;
+  text-transform:uppercase;opacity:0.6;margin-bottom:12px;
+}
+.foot-col a{
+  display:block;font-size:13px;opacity:0.6;margin-bottom:8px;transition:opacity 0.2s;
+}
+.foot-col a:hover{opacity:1}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,0.15);
+  padding-top:18px;display:flex;align-items:center;
+  justify-content:space-between;flex-wrap:wrap;gap:10px;
+}
+.foot-bottom p{font-size:12px;opacity:0.4}
+.social-row{display:flex;gap:8px}
+.soc-btn{
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(255,255,255,0.1);border:none;
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;color:#fff;cursor:pointer;transition:background 0.2s;
+}
+.soc-btn:hover{background:rgba(255,255,255,0.2)}
+
+/* ── OVERLAY ── */
+.overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.52);
+  z-index:200;opacity:0;pointer-events:none;transition:opacity 0.3s;
+}
+.overlay.open{opacity:1;pointer-events:all}
+
+/* ── CART DRAWER ── */
+.cart-drawer{
+  position:fixed;right:0;top:0;bottom:0;
+  width:min(390px,100vw);
+  background:var(--cream);z-index:201;
+  transform:translateX(100%);
+  transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);
+  display:flex;flex-direction:column;
+}
+.cart-drawer.open{transform:translateX(0)}
+.drawer-hd{
+  padding:18px 20px;border-bottom:1px solid var(--border);
+  background:var(--white);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.drawer-hd h2{font-family:'Playfair Display',serif;font-size:20px}
+.close-x{
+  background:var(--cream-dark);border:none;border-radius:50%;
+  width:36px;height:36px;font-size:16px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+.cart-body{flex:1;overflow-y:auto;padding:14px}
+.ci{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--border)}
+.ci-img{
+  width:64px;height:64px;border-radius:12px;
+  overflow:hidden;flex-shrink:0;background:var(--cream-dark);
+}
+.ci-img img{width:100%;height:100%;object-fit:cover}
+.ci-info{flex:1;min-width:0}
+.ci-name{font-size:13px;font-weight:600;margin-bottom:3px}
+.ci-price{font-size:14px;font-weight:700;color:var(--green)}
+.ci-qty{display:flex;align-items:center;gap:8px;margin-top:8px}
+.qty-btn{
+  background:var(--cream-dark);border:none;border-radius:50%;
+  width:26px;height:26px;font-size:15px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+}
+.qty-n{font-size:14px;font-weight:600;min-width:20px;text-align:center}
+.ci-del{background:none;border:none;color:#E53935;font-size:18px;cursor:pointer;margin-left:auto;align-self:center}
+.cart-empty{text-align:center;padding:60px 20px;color:var(--muted)}
+.cart-empty div{font-size:50px;margin-bottom:12px}
+.drawer-ft{padding:14px 20px;border-top:1px solid var(--border);background:var(--white)}
+.cart-tot{display:flex;justify-content:space-between;font-size:16px;font-weight:700;margin-bottom:12px}
+.chk-btn{
+  width:100%;background:var(--green);color:#fff;border:none;
+  border-radius:var(--r-sm);padding:14px;font-size:15px;font-weight:600;
+  transition:background 0.2s;
+}
+.chk-btn:hover{background:var(--green-mid)}
+
+/* ── PRODUCT MODAL ── */
+.modal-ov{
+  position:fixed;inset:0;background:rgba(0,0,0,0.6);
+  z-index:300;opacity:0;pointer-events:none;transition:opacity 0.3s;
+  display:flex;align-items:flex-end;justify-content:center;
+}
+.modal-ov.open{opacity:1;pointer-events:all}
+.modal-sheet{
+  background:var(--white);border-radius:24px 24px 0 0;
+  padding:24px 20px 36px;width:100%;max-width:520px;
+  transform:translateY(100%);
+  transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);
+  max-height:88vh;overflow-y:auto;
+}
+.modal-sheet.open{transform:translateY(0)}
+.modal-drag{
+  width:40px;height:4px;background:var(--border);
+  border-radius:2px;margin:0 auto 18px;
+}
+.modal-img{
+  width:100%;height:220px;object-fit:cover;
+  border-radius:16px;margin-bottom:16px;
+}
+.modal-name{font-family:'Playfair Display',serif;font-size:22px;margin-bottom:2px}
+.modal-tamil{font-size:13px;color:var(--muted);margin-bottom:10px}
+.modal-price{font-size:26px;font-weight:700;color:var(--green);margin-bottom:12px}
+.modal-price s{font-size:16px;color:#aaa;font-weight:400;margin-left:8px}
+.modal-desc{font-size:14px;color:var(--muted);line-height:1.65;margin-bottom:16px}
+.modal-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.m-tag{
+  background:rgba(31,92,53,0.09);color:var(--green);
+  border-radius:20px;padding:5px 13px;font-size:12px;font-weight:500;
+}
+.modal-actions{display:flex;gap:12px;align-items:center}
+.modal-qty{
+  display:flex;align-items:center;gap:10px;
+  background:var(--cream-dark);border-radius:var(--r-sm);padding:10px 14px;
+}
+.modal-add{
+  flex:1;background:var(--green);color:#fff;border:none;
+  border-radius:var(--r-sm);padding:14px;
+  font-size:15px;font-weight:600;transition:background 0.2s;
+}
+.modal-add:hover{background:var(--green-mid)}
+
+/* ── SEARCH DROPDOWN ── */
+#search-dd{
+  display:none;position:absolute;
+  top:62px;left:0;right:0;background:var(--white);
+  border-bottom:1px solid var(--border);
+  max-height:270px;overflow-y:auto;z-index:99;
+  box-shadow:var(--shadow);
+}
+#search-dd.show{display:block}
+.sr-item{
+  padding:10px 16px;display:flex;align-items:center;
+  gap:12px;cursor:pointer;transition:background 0.15s;
+  border-bottom:1px solid var(--border);
+}
+.sr-item:last-child{border-bottom:none}
+.sr-item:hover{background:var(--cream)}
+.sr-img{width:42px;height:42px;border-radius:10px;object-fit:cover;background:var(--cream-dark)}
+.sr-name{font-size:13px;font-weight:600}
+.sr-price{font-size:12px;color:var(--green);font-weight:600}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:80px;left:50%;
+  transform:translateX(-50%) translateY(20px);
+  background:var(--green);color:#fff;
+  border-radius:24px;padding:11px 22px;
+  font-size:13px;font-weight:500;
+  z-index:500;opacity:0;pointer-events:none;
+  transition:opacity 0.3s,transform 0.3s;
+  white-space:nowrap;box-shadow:var(--shadow-lg);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── SCROLL TOP ── */
+.scroll-top{
+  position:fixed;bottom:80px;right:16px;
+  background:var(--green);color:#fff;
+  width:42px;height:42px;border-radius:50%;border:none;
+  font-size:18px;cursor:pointer;box-shadow:var(--shadow);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity 0.3s;z-index:50;
+}
+.scroll-top.show{opacity:1;pointer-events:all}
+
+/* ── BOTTOM NAV ── */
+.bottom-nav{
+  display:none;position:fixed;bottom:0;left:0;right:0;
+  background:var(--white);border-top:1px solid var(--border);
+  z-index:90;padding:8px 0 max(12px,env(safe-area-inset-bottom));
+}
+@media(max-width:640px){.bottom-nav{display:flex}}
+.bottom-nav{justify-content:space-around}
+.bn-item{
+  display:flex;flex-direction:column;align-items:center;
+  gap:3px;cursor:pointer;flex:1;
+}
+.bn-icon{font-size:21px}
+.bn-label{font-size:10px;font-weight:500;color:var(--muted)}
+.bn-item.active .bn-label{color:var(--green)}
+@media(max-width:640px){body{padding-bottom:70px}}
+</style>
+</head>
+<body>
+
+<!-- Promo Bar -->
+<div class="promo-bar">🌾 Free delivery above <span>₹499</span> &nbsp;·&nbsp; Use <span>MILLET10</span> for 10% off</div>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-logo">
+    <img src="images/logo.jpeg" alt="Sun Millet Logo">
+    <!-- <span class="nav-logo-text"><em>Sun</em>Millet</span> -->
+  </div>
+  <div class="nav-right">
+    <div class="nav-search-wrap">
+      <span class="nav-search-icon">🔍</span>
+      <input class="nav-search" type="text" placeholder="Search…" id="searchInput" oninput="handleSearch(this.value)" autocomplete="off">
+    </div>
+    <button class="cart-pill" onclick="openCart()">
+      🛒 <span class="cart-badge" id="cartCount">0</span>
+    </button>
+  </div>
+  <div id="search-dd"></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-circle"></div>
+  <div class="hero-bg-circle"></div>
+  <div class="hero-bg-circle"></div>
+  <div class="hero-logo-ring">
+    <img src="images/logo.jpeg" alt="Sun Millet">
+  </div>
+  <div class="hero-badge">🌱 100% Natural &amp; Traditional</div>
+  <h1>Healthy Life<br><em>Starts Here</em></h1>
+  <p class="hero-sub">Heirloom millets &amp; wholesome grains — rooted in tradition, crafted for modern wellness.</p>
+  <div class="hero-btns">
+    <button class="btn-gold" onclick="document.getElementById('all-products').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+    <button class="btn-ghost" onclick="document.getElementById('about-sec').scrollIntoView({behavior:'smooth'})">Our Story</button>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num">50+</div><div class="hero-stat-lbl">Products</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">10K+</div><div class="hero-stat-lbl">Customers</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">100%</div><div class="hero-stat-lbl">Natural</div></div>
+  </div>
+</section>
+
+<!-- Trust Strip -->
+<div class="trust-strip">
+  <div class="trust-card"><div class="trust-icon">🌿</div><div class="trust-title">100% Natural</div><div class="trust-desc">No artificial additives or colours</div></div>
+  <div class="trust-card"><div class="trust-icon">🏺</div><div class="trust-title">Heirloom Grains</div><div class="trust-desc">Sourced from trusted farmers</div></div>
+  <div class="trust-card"><div class="trust-icon">💪</div><div class="trust-title">High Protein</div><div class="trust-desc">Essential amino acids &amp; nutrients</div></div>
+  <div class="trust-card"><div class="trust-icon">🚚</div><div class="trust-title">Fast Delivery</div><div class="trust-desc">Free shipping above ₹499</div></div>
+  <div class="trust-card"><div class="trust-icon">🔒</div><div class="trust-title">Secure Payment</div><div class="trust-desc">100% safe &amp; encrypted</div></div>
+</div>
+
+<!-- Featured Products -->
+<div class="sec-hd">
+  <div class="sec-title"><small>Bestsellers</small>Featured Products</div>
+  <span class="see-all">View all →</span>
+</div>
+<div class="h-scroll" id="featScroll"></div>
+
+<!-- Muesli Feature Banner -->
+<div class="feat-banner" style="background:linear-gradient(120deg,#3B1F0A,#6B3A1F);color:#fff;margin-bottom:28px;" onclick="openModal(3)">
+  <img class="feat-banner-img" src="images/image2.jpeg" alt="Millet Muesli">
+  <div class="feat-banner-body">
+    <div class="feat-eyebrow" style="color:var(--gold-light)">⭐ Bestseller</div>
+    <div class="feat-title">Millet Muesli Nuts &amp; Fruits</div>
+    <div class="feat-desc">High fibre · Rich protein · No preservatives. The perfect wholesome breakfast.</div>
+    <button class="btn-gold-sm">Shop ₹299 →</button>
+  </div>
+</div>
+
+<!-- Category Filter -->
+<div class="sec-hd" style="padding-bottom:10px">
+  <div class="sec-title"><small>Browse by</small>All Products</div>
+</div>
+<div class="cat-row">
+  <div class="cat-pill active" onclick="filterCat('all',this)">All Products</div>
+  <div class="cat-pill" onclick="filterCat('aval',this)">Aval (Flakes)</div>
+  <div class="cat-pill" onclick="filterCat('muesli',this)">Muesli</div>
+  <div class="cat-pill" onclick="filterCat('millet',this)">Millets</div>
+  <div class="cat-pill" onclick="filterCat('combo',this)">Combos</div>
+</div>
+
+<!-- Products Grid -->
+<div id="all-products" class="p-grid" id="productsGrid"></div>
+
+<!-- Peanut Muesli Banner -->
+<div class="feat-banner" style="background:linear-gradient(120deg,#162E0B,#2E6B18);color:#fff;margin-bottom:28px;" onclick="openModal(4)">
+  <img class="feat-banner-img" src="images/image2.jpeg" alt="Peanut Muesli">
+  <div class="feat-banner-body">
+    <div class="feat-eyebrow" style="color:var(--gold-light)">🥜 Crunchy &amp; Healthy</div>
+    <div class="feat-title">Peanut Fruits Muesli</div>
+    <div class="feat-desc">Roasted peanuts, cranberries &amp; seeds — power-packed breakfast.</div>
+    <button class="btn-gold-sm">Shop ₹249 →</button>
+  </div>
+</div>
+
+<!-- Testimonials -->
+<div class="sec-hd">
+  <div class="sec-title"><small>Reviews</small>What They Say</div>
+  <span class="see-all">More →</span>
+</div>
+<div class="testi-scroll">
+  <div class="testi-card">
+    <div class="testi-stars">★★★★★</div>
+    <div class="testi-text">"Rakthashali Aval is amazing! Rich colour and earthy taste. My family loves it as porridge every morning."</div>
+    <div class="testi-author"><div class="testi-av" style="background:linear-gradient(135deg,#F0A500,#E07B00)">P</div><div><div class="testi-name">Priya S.</div><div class="testi-loc">Chennai</div></div></div>
+  </div>
+  <div class="testi-card">
+    <div class="testi-stars">★★★★★</div>
+    <div class="testi-text">"Best muesli I've had. Real millet base, not the usual oat filler. Nuts &amp; fruits make it so filling!"</div>
+    <div class="testi-author"><div class="testi-av" style="background:linear-gradient(135deg,#1F5C35,#2E7D4A)">A</div><div><div class="testi-name">Arun K.</div><div class="testi-loc">Coimbatore</div></div></div>
+  </div>
+  <div class="testi-card">
+    <div class="testi-stars">★★★★☆</div>
+    <div class="testi-text">"Poongar Aval is so different from regular poha — nutty and packed with iron. Will order again!"</div>
+    <div class="testi-author"><div class="testi-av" style="background:linear-gradient(135deg,#5C3A1E,#8B5A2B)">M</div><div><div class="testi-name">Meena R.</div><div class="testi-loc">Madurai</div></div></div>
+  </div>
+  <div class="testi-card">
+    <div class="testi-stars">★★★★★</div>
+    <div class="testi-text">"Great packaging and quick delivery. Wheat Aval has a wonderful texture for upma. Highly recommend!"</div>
+    <div class="testi-author"><div class="testi-av" style="background:linear-gradient(135deg,#2E4A8B,#3D64C0)">R</div><div><div class="testi-name">Rajan T.</div><div class="testi-loc">Bengaluru</div></div></div>
+  </div>
+</div>
+
+<!-- About -->
+<div class="about-block" id="about-sec">
+  <h2>Our Story</h2>
+  <p>Sun Millet was born from a simple belief — that <strong>healthy life starts with what you eat</strong>. We source traditional heirloom millets and grains directly from farmers, processing them minimally to preserve their natural goodness.</p>
+  <p>From Rakthashali red rice flakes to Poongar heirloom varieties, every product carries the wisdom of generations — <em>wholesome by nature</em>.</p>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="foot-top">
+    <img class="foot-logo" src="images/logo.jpeg" alt="Sun Millet">
+    <div class="foot-brand"><em>Sun</em>Millet</div>
+  </div>
+  <div class="foot-tag">Healthy Life Starts Here 🌾</div>
+  <div class="foot-grid">
+    <div class="foot-col">
+      <h4>Shop</h4>
+      <a href="#">Aval (Flakes)</a>
+      <a href="#">Muesli</a>
+      <a href="#">Millets</a>
+      <a href="#">Combo Packs</a>
+    </div>
+    <div class="foot-col">
+      <h4>Company</h4>
+      <a href="#">Our Story</a>
+      <a href="#">Blog</a>
+      <a href="#">Contact Us</a>
+    </div>
+    <div class="foot-col">
+      <h4>Support</h4>
+      <a href="#">Track Order</a>
+      <a href="#">Returns</a>
+      <a href="#">FAQs</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <p>© 2026 Sun Millet. All rights reserved.</p>
+    <div class="social-row">
+      <button class="soc-btn">📘</button>
+      <button class="soc-btn">📸</button>
+      <button class="soc-btn">▶️</button>
+    </div>
+  </div>
+</footer>
+
+<!-- Bottom Nav -->
+<div class="bottom-nav">
+  <div class="bn-item active"><div class="bn-icon">🏠</div><div class="bn-label">Home</div></div>
+  <div class="bn-item" onclick="document.getElementById('all-products').scrollIntoView({behavior:'smooth'})"><div class="bn-icon">🛍️</div><div class="bn-label">Shop</div></div>
+  <div class="bn-item" onclick="openCart()"><div class="bn-icon">🛒</div><div class="bn-label">Cart</div></div>
+  <div class="bn-item"><div class="bn-icon">❤️</div><div class="bn-label">Saved</div></div>
+  <div class="bn-item"><div class="bn-icon">👤</div><div class="bn-label">Account</div></div>
+</div>
+
+<!-- Cart Overlay + Drawer -->
+<div class="overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="drawer-hd">
+    <h2>Your Cart</h2>
+    <button class="close-x" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="drawer-ft" id="cartFt" style="display:none">
+    <div class="cart-tot"><span>Total</span><span id="cartTotal">₹0</span></div>
+    <button class="chk-btn" onclick="checkout()">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<!-- Product Modal -->
+<div class="modal-ov" id="modalOv" onclick="onOvClick(event)">
+  <div class="modal-sheet" id="modalSheet">
+    <div class="modal-drag"></div>
+    <img class="modal-img" id="mImg" src="" alt="">
+    <div class="modal-name" id="mName"></div>
+    <div class="modal-tamil" id="mTamil"></div>
+    <div class="modal-price" id="mPrice"></div>
+    <div class="modal-desc" id="mDesc"></div>
+    <div class="modal-tags" id="mTags"></div>
+    <div class="modal-actions">
+      <div class="modal-qty">
+        <button class="qty-btn" onclick="mQtyChg(-1)">−</button>
+        <span class="qty-n" id="mQtyN">1</span>
+        <button class="qty-btn" onclick="mQtyChg(1)">+</button>
+      </div>
+      <button class="modal-add" id="mAddBtn">Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast + Scroll Top -->
+<div class="toast" id="toast"></div>
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ── IMAGE PATHS (relative to HTML file) ──
+const IMG = {
+  logo:    'images/logo.jpeg',
+  brand:   'images/image1.jpeg',
+  raktha:  'images/image2.jpeg',
+  poongar: 'images/image3.jpeg',
+  wheat:   'images/image5.jpeg',
+  muesli:  'images/image6.jpeg',
+};
+
+// ── PRODUCTS ──
+const PRODUCTS = [
+  {id:0, name:'Rakthashali Aval',          tamil:'இரத்தசாலி அவல்',          price:120, old:150,  cat:'aval',   badge:'New',  img:'raktha',
+   desc:'Red rice flakes from the ancient Rakthashali variety — rich in iron and antioxidants. Perfect for porridge, upma, or a quick healthy snack.',
+   tags:['High Iron','Antioxidant Rich','Gluten Free','No Preservatives']},
+  {id:1, name:'Poongar Aval',              tamil:'பூங்கார் அவல்',            price:140, old:170,  cat:'aval',   badge:'New',  img:'poongar',
+   desc:'Heirloom Poongar rice flakes with a nutty aroma. Traditionally revered for its iron content in Tamil Nadu.',
+   tags:['Heirloom Variety','Iron Rich','Traditional','Farm Direct']},
+  {id:2, name:'Wheat Aval',               tamil:'கோதுமை அவல்',              price:80,  old:null, cat:'aval',   badge:null,   img:'wheat',
+   desc:'Wholesome wheat flakes — light, crispy and versatile. Great for overnight oats, porridge, or breakfast cereal.',
+   tags:['High Fibre','Energy Rich','Versatile','Natural']},
+  {id:3, name:'Millet Muesli – Nuts & Fruits', tamil:'மில்லட் முயெஸ்லி',   price:299, old:350,  cat:'muesli', badge:'Sale', img:'muesli',
+   desc:'A wholesome blend of millets, whole grains, nuts, seeds, and dry fruits. High in fibre and protein, no added preservatives.',
+   tags:['High Fibre','High Protein','No Preservatives','Nuts & Fruits']},
+  {id:4, name:'Peanut Fruits Muesli',     tamil:'வேர்க்கடலை பழம் முயெஸ்லி', price:249, old:299,  cat:'muesli', badge:'Sale', img:'muesli',
+   desc:'Crunchy, healthy and natural — roasted peanuts, oat clusters, cranberries, raisins and seeds for a power breakfast.',
+   tags:['Crunchy','Healthy','Natural','No Maida']},
+  {id:5, name:'Kodo Millet',              tamil:'வரகு',                      price:95,  old:null, cat:'millet', badge:null,   img:'wheat',
+   desc:'Kodo millet (Varagu) — a drought-resistant ancient grain with a low glycaemic index, ideal for diabetics.',
+   tags:['Low GI','Diabetic Friendly','Ancient Grain','High Fibre']},
+  {id:6, name:'Foxtail Millet',           tamil:'தினை',                      price:90,  old:null, cat:'millet', badge:null,   img:'wheat',
+   desc:'Thinai (Foxtail millet) — one of the oldest cultivated crops, rich in protein and B vitamins.',
+   tags:['Protein Rich','Vitamin B','Traditional','Gluten Free']},
+  {id:7, name:'Combo Pack – 3 Aval',      tamil:'கம்போ பேக்',                price:299, old:370,  cat:'combo',  badge:'New',  img:'raktha',
+   desc:'Get all 3 heirloom Aval varieties — Rakthashali, Poongar, and Wheat Aval — in one value combo pack.',
+   tags:['3 Varieties','Best Value','Gift Ready','Free Delivery']},
+];
+
+let cart = [], favs = new Set(), mQty = 1, mProd = null;
+
+// ── CARD HTML BUILDERS ──
+function scrollCard(p) {
+  return `<div class="p-card" onclick="openModal(${p.id})">
+    <div class="p-img">
+      <img src="${IMG[p.img]}" alt="${p.name}" loading="lazy">
+      ${p.badge==='New'?'<span class="p-badge badge-new">New</span>':''}
+      ${p.badge==='Sale'?'<span class="p-badge badge-sale">Sale</span>':''}
+      <button class="p-fav" onclick="toggleFav(event,${p.id})" id="fav${p.id}">🤍</button>
+    </div>
+    <div class="p-info">
+      <div class="p-name">${p.name}</div>
+      <div class="p-tamil">${p.tamil}</div>
+      <div class="p-footer">
+        <div><span class="p-price">₹${p.price}</span>${p.old?`<span class="p-old">₹${p.old}</span>`:''}</div>
+        <button class="add-btn" onclick="quickAdd(event,${p.id})">+ Add</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function gridCard(p) {
+  return `<div class="g-card" onclick="openModal(${p.id})">
+    <div class="g-img">
+      <img src="${IMG[p.img]}" alt="${p.name}" loading="lazy">
+      ${p.badge==='New'?'<span class="p-badge badge-new">New</span>':''}
+      ${p.badge==='Sale'?'<span class="p-badge badge-sale">Sale</span>':''}
+      <button class="p-fav" onclick="toggleFav(event,${p.id})" id="gfav${p.id}">🤍</button>
+    </div>
+    <div class="g-info">
+      <div class="g-name">${p.name}</div>
+      <div class="g-tamil">${p.tamil}</div>
+      <div class="g-footer">
+        <div><span class="p-price">₹${p.price}</span>${p.old?`<span class="p-old">₹${p.old}</span>`:''}</div>
+        <button class="add-btn" onclick="quickAdd(event,${p.id})">+ Add</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ── RENDER ──
+function renderFeatured() {
+  document.getElementById('featScroll').innerHTML = PRODUCTS.slice(0,6).map(scrollCard).join('');
+}
+
+function renderGrid(list) {
+  document.getElementById('all-products').innerHTML = list.map(gridCard).join('');
+}
+
+renderFeatured();
+renderGrid(PRODUCTS);
+
+// ── FILTER ──
+function filterCat(cat, el) {
+  document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  renderGrid(cat === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === cat));
+}
+
+// ── FAVOURITES ──
+function toggleFav(e, id) {
+  e.stopPropagation();
+  const els = [document.getElementById('fav'+id), document.getElementById('gfav'+id)];
+  if (favs.has(id)) { favs.delete(id); els.forEach(el => el && (el.textContent='🤍')); }
+  else { favs.add(id); els.forEach(el => el && (el.textContent='❤️')); showToast('Added to favourites ❤️'); }
+}
+
+// ── CART ──
+function quickAdd(e, id) { e.stopPropagation(); addToCart(id, 1); }
+
+function addToCart(id, qty) {
+  const p = PRODUCTS[id], ex = cart.find(c => c.id === id);
+  ex ? ex.qty += qty : cart.push({...p, qty});
+  updateCartCount();
+  showToast(`${p.name} added to cart 🛒`);
+}
+
+function updateCartCount() {
+  document.getElementById('cartCount').textContent = cart.reduce((s,c) => s+c.qty, 0);
+}
+
+function renderCartBody() {
+  const body = document.getElementById('cartBody'), ft = document.getElementById('cartFt');
+  if (!cart.length) {
+    body.innerHTML = `<div class="cart-empty"><div>🛒</div><p style="font-weight:600;margin-bottom:6px">Your cart is empty</p><p style="font-size:13px">Add some wholesome products!</p></div>`;
+    ft.style.display = 'none'; return;
+  }
+  ft.style.display = 'block';
+  document.getElementById('cartTotal').textContent = '₹' + cart.reduce((s,c) => s+c.price*c.qty, 0);
+  body.innerHTML = cart.map(item => `
+    <div class="ci">
+      <div class="ci-img"><img src="${IMG[item.img]}" alt="${item.name}"></div>
+      <div class="ci-info">
+        <div class="ci-name">${item.name}</div>
+        <div class="ci-price">₹${item.price}</div>
+        <div class="ci-qty">
+          <button class="qty-btn" onclick="cQty(${item.id},-1)">−</button>
+          <span class="qty-n">${item.qty}</span>
+          <button class="qty-btn" onclick="cQty(${item.id},1)">+</button>
+          <button class="ci-del" onclick="cRemove(${item.id})">🗑</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function cQty(id, d) {
+  const item = cart.find(c => c.id === id);
+  if (!item) return;
+  item.qty += d;
+  if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+  updateCartCount(); renderCartBody();
+}
+function cRemove(id) { cart = cart.filter(c => c.id !== id); updateCartCount(); renderCartBody(); }
+function openCart() { document.getElementById('cartOverlay').classList.add('open'); document.getElementById('cartDrawer').classList.add('open'); renderCartBody(); }
+function closeCart() { document.getElementById('cartOverlay').classList.remove('open'); document.getElementById('cartDrawer').classList.remove('open'); }
+function checkout() { closeCart(); showToast('🎉 Order placed! Thank you for choosing SunMillet.'); cart = []; updateCartCount(); }
+
+// ── MODAL ──
+function openModal(id) {
+  const p = PRODUCTS[id];
+  mProd = p; mQty = 1;
+  document.getElementById('mQtyN').textContent = 1;
+  document.getElementById('mImg').src = IMG[p.img];
+  document.getElementById('mImg').alt = p.name;
+  document.getElementById('mName').textContent = p.name;
+  document.getElementById('mTamil').textContent = p.tamil;
+  document.getElementById('mPrice').innerHTML = p.old ? `₹${p.price} <s>₹${p.old}</s>` : `₹${p.price}`;
+  document.getElementById('mDesc').textContent = p.desc;
+  document.getElementById('mTags').innerHTML = p.tags.map(t => `<span class="m-tag">${t}</span>`).join('');
+  document.getElementById('mAddBtn').onclick = () => { addToCart(p.id, mQty); closeModal(); };
+  document.getElementById('modalOv').classList.add('open');
+  document.getElementById('modalSheet').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('modalOv').classList.remove('open');
+  document.getElementById('modalSheet').classList.remove('open');
+}
+function onOvClick(e) { if (e.target === document.getElementById('modalOv')) closeModal(); }
+function mQtyChg(d) { mQty = Math.max(1, mQty + d); document.getElementById('mQtyN').textContent = mQty; }
+
+// ── SEARCH ──
+function handleSearch(val) {
+  const dd = document.getElementById('search-dd');
+  if (!val.trim()) { dd.classList.remove('show'); dd.innerHTML = ''; return; }
+  const res = PRODUCTS.filter(p => p.name.toLowerCase().includes(val.toLowerCase()) || p.tamil.includes(val));
+  if (!res.length) {
+    dd.innerHTML = '<div style="padding:14px 16px;font-size:13px;color:var(--muted)">No products found</div>';
+    dd.classList.add('show'); return;
+  }
+  dd.innerHTML = res.map(p => `
+    <div class="sr-item" onclick="openModal(${p.id});clearSearch()">
+      <img class="sr-img" src="${IMG[p.img]}" alt="${p.name}">
+      <div><div class="sr-name">${p.name}</div><div class="sr-price">₹${p.price}</div></div>
+    </div>`).join('');
+  dd.classList.add('show');
+}
+function clearSearch() {
+  document.getElementById('search-dd').classList.remove('show');
+  document.getElementById('searchInput').value = '';
+}
+document.addEventListener('click', e => { if (!e.target.closest('.navbar')) clearSearch(); });
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+// ── SCROLL TOP ──
+window.addEventListener('scroll', () => {
+  document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 300);
+});
+</script>
+</body>
+</html>
